@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>冷链跨段 · 记录仪绑箱</title>
   <link rel="stylesheet" href="/static/css/coldspan.css" />
+  <link rel="stylesheet" href="/static/css/coldspan-f12.css" />
 </head>
 <body class="app-shell drawer-right">
   <div class="main-col">
@@ -30,6 +31,19 @@
         <button type="submit" data-write-only>提交本页写入</button>
       </form>
     </section>
+    <section class="panel panel-f12" id="f12-logger-panel">
+      <div class="panel-head">
+        <h2>记录仪绑箱核对 · 汴苗匣09（cs_f12）</h2>
+        <span class="f12-tag">修复全程绑箱不改绑</span>
+      </div>
+      <div class="f12-desk-bar">
+        <label>箱号<input id="f12-logger-box" value="汴苗匣09" autocomplete="off" /></label>
+        <button type="button" id="f12-logger-check">核对绑箱</button>
+      </div>
+      <div id="f12-logger-out">
+        <p class="empty">放行门闩要求该箱有 status=有效 的记录仪绑箱；f12 只拦超温，不改动 LOG-BM-09 的绑箱关系。</p>
+      </div>
+    </section>
     <section class="panel panel-secondary">
       <h2>本页汇总</h2>
       <pre id="summary-box" class="summary-box"></pre>
@@ -47,6 +61,7 @@
   </div>
   <aside id="drawer-nav" class="drawer ice"></aside>
   <script src="/static/js/common.js"></script>
+  <script src="/static/js/f12.js"></script>
   <script src="/static/js/pages/loggers.js"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>冷链跨段 · 扣留匣</title>
   <link rel="stylesheet" href="/static/css/coldspan.css" />
+  <link rel="stylesheet" href="/static/css/coldspan-f12.css" />
 </head>
 <body class="app-shell drawer-right">
   <div class="main-col">
@@ -30,6 +31,20 @@
         <button type="submit" data-write-only>提交本页写入</button>
       </form>
     </section>
+    <section class="panel panel-f12" id="f12-hold-panel">
+      <div class="panel-head">
+        <h2>释态灯联查 · 扣留岗（cs_f12 假绿修复）</h2>
+        <span id="f12-hold-lamp" class="f12-lamp lamp-gray"><span class="lamp-dot"></span>未联查</span>
+      </div>
+      <div class="f12-desk-bar">
+        <label>箱号<input id="f12-hold-box" value="汴苗匣09" autocomplete="off" /></label>
+        <button type="button" id="f12-hold-view-btn">联查释态灯</button>
+        <button type="button" id="f12-hold-release-btn" class="f12-btn-go" data-write-only>按箱解除扣留</button>
+      </div>
+      <div id="f12-hold-out">
+        <p class="empty">释态灯由 hold_svc 联读 excursion_svc 超温旗与冷链快照键得出；hold_box.status=已放 不等于安全绿。</p>
+      </div>
+    </section>
     <section class="panel panel-secondary">
       <h2>本页汇总</h2>
       <pre id="summary-box" class="summary-box"></pre>
@@ -47,6 +62,7 @@
   </div>
   <aside id="drawer-nav" class="drawer ice"></aside>
   <script src="/static/js/common.js"></script>
+  <script src="/static/js/f12.js"></script>
   <script src="/static/js/pages/holds.js"></script>
 </body>
 </html>

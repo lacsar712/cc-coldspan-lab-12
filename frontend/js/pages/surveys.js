@@ -8,4 +8,6 @@
 
     },
   });
+  // cs_f12：齐套灯 × 放行联查灯双灯联读，超温未清不双绿
+  if (window.CSF12) CSF12.mountSurveys();
 })();

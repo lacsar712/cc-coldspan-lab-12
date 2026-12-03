@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>冷链跨段 · 放行证</title>
   <link rel="stylesheet" href="/static/css/coldspan.css" />
+  <link rel="stylesheet" href="/static/css/coldspan-f12.css" />
 </head>
 <body class="app-shell drawer-right">
   <div class="main-col">
@@ -32,6 +33,30 @@
         <button type="submit" data-write-only>提交本页写入</button>
       </form>
     </section>
+    <section class="panel panel-f12" id="f12-release-desk">
+      <div class="panel-head">
+        <h2>放行席四下 · 汴苗匣09（cs_f12）</h2>
+        <span id="f12-desk-lamp" class="f12-lamp lamp-gray"><span class="lamp-dot"></span>未联查</span>
+      </div>
+      <div class="f12-desk-bar">
+        <label>箱号<input id="f12-box" value="汴苗匣09" autocomplete="off" /></label>
+        <button type="button" id="f12-btn-check">① 看超温是否还在</button>
+        <button type="button" id="f12-btn-issue" class="f12-btn-danger" data-write-only>② 尝试放行</button>
+        <button type="button" id="f12-btn-rej">③ 证列表读拒因</button>
+        <button type="button" id="f12-btn-hold" class="f12-btn-go">④ 打开扣留详情对释态</button>
+        <button type="button" id="f12-btn-reset" data-write-only>复位现场</button>
+      </div>
+      <div id="f12-desk-out" class="f12-desk-out">
+        <p class="empty">按 ①→②→③→④ 走放行席四下；所有结论来自三个归属服务的联查读口。</p>
+      </div>
+      <h3 style="margin:.9rem 0 .3rem;font-size:.95rem">放行册 · 正式集合（只读 status=正式）</h3>
+      <div id="f12-formal-set"></div>
+      <h3 style="margin:.9rem 0 .3rem;font-size:.95rem">放行读集合 · 已清 / 未清拆分</h3>
+      <div id="f12-read-set" class="f12-readset"></div>
+      <h3 style="margin:.9rem 0 .3rem;font-size:.95rem">旁路指纹集 · 释扣牌（bypass_ledger tag=释扣牌）</h3>
+      <div id="f12-fp-cards"></div>
+      <p class="chain-note" id="f12-readset-note"></p>
+    </section>
     <section class="panel panel-secondary">
       <h2>本页汇总</h2>
       <pre id="summary-box" class="summary-box"></pre>
@@ -49,6 +74,7 @@
   </div>
   <aside id="drawer-nav" class="drawer ice"></aside>
   <script src="/static/js/common.js"></script>
+  <script src="/static/js/f12.js"></script>
   <script src="/static/js/pages/releases.js"></script>
 </body>
 </html>

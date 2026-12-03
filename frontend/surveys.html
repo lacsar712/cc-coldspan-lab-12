@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>冷链跨段 · 交班贯验</title>
   <link rel="stylesheet" href="/static/css/coldspan.css" />
+  <link rel="stylesheet" href="/static/css/coldspan-f12.css" />
 </head>
 <body class="app-shell drawer-right">
   <div class="main-col">
@@ -31,6 +32,19 @@
         <button type="submit" data-write-only>提交本页写入</button>
       </form>
     </section>
+    <section class="panel panel-f12" id="f12-survey-panel">
+      <div class="panel-head">
+        <h2>交班贯验 · 双灯联读（cs_f12）</h2>
+        <span class="f12-tag">齐套灯 × 放行联查灯 · 不双绿造假</span>
+      </div>
+      <div class="f12-desk-bar">
+        <label>箱号<input id="f12-survey-box" value="汴苗匣09" autocomplete="off" /></label>
+        <button type="button" id="f12-survey-check">双灯联查</button>
+      </div>
+      <div id="f12-survey-out">
+        <p class="empty">交班就绪由 linkage.handoff_readiness 联读齐套灯、贯验状态、超温/扣留/铅封阻断与正式放行；超温未清时不得双绿。</p>
+      </div>
+    </section>
     <section class="panel panel-secondary">
       <h2>本页汇总</h2>
       <pre id="summary-box" class="summary-box"></pre>
@@ -48,6 +62,7 @@
   </div>
   <aside id="drawer-nav" class="drawer ice"></aside>
   <script src="/static/js/common.js"></script>
+  <script src="/static/js/f12.js"></script>
   <script src="/static/js/pages/surveys.js"></script>
 </body>
 </html>

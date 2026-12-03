@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>冷链跨段 · 超温事件</title>
   <link rel="stylesheet" href="/static/css/coldspan.css" />
+  <link rel="stylesheet" href="/static/css/coldspan-f12.css" />
 </head>
 <body class="app-shell drawer-right">
   <div class="main-col">
@@ -31,6 +32,20 @@
         <button type="submit" data-write-only>提交本页写入</button>
       </form>
     </section>
+    <section class="panel panel-f12" id="f12-exc-panel">
+      <div class="panel-head">
+        <h2>清超温键 · 冷链快照表（cs_f12）</h2>
+        <span class="f12-tag">clear_key UNIQUE · 同事务写 cold_chain_snapshot</span>
+      </div>
+      <div class="f12-desk-bar">
+        <label>箱号<input id="f12-exc-box" value="汴苗匣09" autocomplete="off" /></label>
+        <button type="button" id="f12-exc-check">联查超温旗 / 快照</button>
+        <button type="button" id="f12-exc-clear" class="f12-btn-danger" data-write-only>清超温并写清键</button>
+      </div>
+      <div id="f12-exc-out">
+        <p class="empty">清超温不是把状态手工改成「已关」：必须由 excursion_svc 关事件并把清超温键与指纹写入冷链快照表，放行席才认。</p>
+      </div>
+    </section>
     <section class="panel panel-secondary">
       <h2>本页汇总</h2>
       <pre id="summary-box" class="summary-box"></pre>
@@ -48,6 +63,7 @@
   </div>
   <aside id="drawer-nav" class="drawer ice"></aside>
   <script src="/static/js/common.js"></script>
+  <script src="/static/js/f12.js"></script>
   <script src="/static/js/pages/excursions.js"></script>
 </body>
 </html>

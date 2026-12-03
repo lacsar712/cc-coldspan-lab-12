@@ -1,0 +1,249 @@
+{
+  "started_at": "2026-12-02T16:20:30Z",
+  "finished_at": "2026-12-02T16:20:32Z",
+  "base_url": "http://127.0.0.1:13100",
+  "box_code": "汴苗匣09",
+  "total": 47,
+  "passed": 47,
+  "failed": 0,
+  "warm_concurrency_seconds": 0.313,
+  "cold_concurrency_seconds": 0.321,
+  "winner_cert_no": "RC-F12-20261202162031Z-732267",
+  "checks": [
+    {
+      "name": "登录 dispatcher 并取得可写会话",
+      "ok": true,
+      "detail": "HTTP 201"
+    },
+    {
+      "name": "页面 扣留匣 /holds 返回 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "页面 扣留匣 含 cs_f12 面板 f12-hold-panel",
+      "ok": true,
+      "detail": "marker=f12-hold-panel"
+    },
+    {
+      "name": "页面 放行证 /releases 返回 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "页面 放行证 含 cs_f12 面板 f12-release-desk",
+      "ok": true,
+      "detail": "marker=f12-release-desk"
+    },
+    {
+      "name": "页面 超温事件 /excursions 返回 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "页面 超温事件 含 cs_f12 面板 f12-exc-panel",
+      "ok": true,
+      "detail": "marker=f12-exc-panel"
+    },
+    {
+      "name": "页面 记录仪绑箱 /loggers 返回 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "页面 记录仪绑箱 含 cs_f12 面板 f12-logger-panel",
+      "ok": true,
+      "detail": "marker=f12-logger-panel"
+    },
+    {
+      "name": "页面 交班贯验 /surveys 返回 200",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "页面 交班贯验 含 cs_f12 面板 f12-survey-panel",
+      "ok": true,
+      "detail": "marker=f12-survey-panel"
+    },
+    {
+      "name": "f12 样式 /static/css/coldspan-f12.css 可访问",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "f12 共享脚本 /static/js/f12.js 可访问",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "POST /api/f12/setup reset=true 成功",
+      "ok": true,
+      "detail": "HTTP 201 {'ok': True, 'case': {'box_code': '汴苗匣09', 'already': False, 'reset': True, 'excursion_id': 10, 'hold_id': 9, 'logger_no': 'LOG-BM-09'}, 'desk': {'box_code': '汴苗匣09', 'excursion_open': True, 'open_exc"
+    },
+    {
+      "name": "超温旗在（excursion_open=true）",
+      "ok": true,
+      "detail": "open=True"
+    },
+    {
+      "name": "扣留状态=已放（刚解除）",
+      "ok": true,
+      "detail": "hold_status=已放"
+    },
+    {
+      "name": "释态灯为红且 safe=false（假绿前提已复现）",
+      "ok": true,
+      "detail": "light=红 safe=False"
+    },
+    {
+      "name": "放行评估不可放且拒因含「超温」",
+      "ok": true,
+      "detail": "超温未清：1 条未关事件（峰值 9.6℃），放行席只拦未清超温的放行"
+    },
+    {
+      "name": "复位后该箱无正式证",
+      "ok": true,
+      "detail": "formal_cert=None"
+    },
+    {
+      "name": "单次带温放行 → HTTP 400",
+      "ok": true,
+      "detail": "HTTP 400"
+    },
+    {
+      "name": "单次拒因含「超温」",
+      "ok": true,
+      "detail": "超温未清：1 条未关事件（峰值 9.6℃），放行席只拦未清超温的放行"
+    },
+    {
+      "name": "双岗带温并发两请求均 HTTP 400",
+      "ok": true,
+      "detail": "statuses=[400, 400] 耗时=0.313s"
+    },
+    {
+      "name": "并发两条拒因均含「超温」",
+      "ok": true,
+      "detail": "[(400, '超温未清：1 条未关事件（峰值 9.6℃），放行席只拦未清超温的放行'), (400, '超温未清：1 条未关事件（峰值 9.6℃），放行席只拦未清超温的放行')]"
+    },
+    {
+      "name": "带温阶段正式证不新增（计数=0）",
+      "ok": true,
+      "detail": "formal_certs=[]"
+    },
+    {
+      "name": "拒回影子入中转旁路账册（单次1+并发2=3 行）",
+      "ok": true,
+      "detail": "拒回行数=3（账册共 3 行）"
+    },
+    {
+      "name": "影子轨道=带温影子且原因含超温",
+      "ok": true,
+      "detail": "[('BL-20261202162031-5AF0489C', '带温影子', '拒回'), ('BL-20261202162031-8D55B3B1', '带温影子', '拒回'), ('BL-20261202162030-A7A97157', '带温影子', '拒回')]"
+    },
+    {
+      "name": "handoff.ready=false",
+      "ok": true,
+      "detail": "ready=False"
+    },
+    {
+      "name": "阻断清单含「超温未关，禁止交班贯验双绿」",
+      "ok": true,
+      "detail": "超温未关，禁止交班贯验双绿；无完好铅封，贯验齐套不足"
+    },
+    {
+      "name": "最新绑箱记录为 LOG-BM-09 / 有效",
+      "ok": true,
+      "detail": "logger=LOG-BM-09 status=有效"
+    },
+    {
+      "name": "清超温接口 2xx 且返回 CLR 清键",
+      "ok": true,
+      "detail": "HTTP 201 clear_key=CLR:汴苗匣09:E10"
+    },
+    {
+      "name": "cold_chain_snapshot 读到该清键且带指纹",
+      "ok": true,
+      "detail": "snapshots=[('CLR:汴苗匣09:E10', '0ef2bd4c2c6c9ddb')]"
+    },
+    {
+      "name": "清超温后 excursion_open=false",
+      "ok": true,
+      "detail": "excursion_open=False"
+    },
+    {
+      "name": "释态灯联查转绿 safe=true 且带清键",
+      "ok": true,
+      "detail": "light=绿 clear_keys=['CLR:汴苗匣09:E10']"
+    },
+    {
+      "name": "并发结果恰为 1 个 2xx 成功 + 1 个 409（受控争用冲突）",
+      "ok": true,
+      "detail": "[(409, '同一箱已有正式放行证 RC-F12-20261202162031Z-732267，禁止重复出第二张证'), (201, None)] 耗时=0.321s"
+    },
+    {
+      "name": "落败方拒因指向同一箱已有正式证（不出第二张）",
+      "ok": true,
+      "detail": "同一箱已有正式放行证 RC-F12-20261202162031Z-732267，禁止重复出第二张证"
+    },
+    {
+      "name": "胜者证书为正式证且属于汴苗匣09",
+      "ok": true,
+      "detail": "cert=RC-F12-20261202162031Z-732267 id=6"
+    },
+    {
+      "name": "胜者 tag=释扣牌",
+      "ok": true,
+      "detail": "tag=释扣牌 shadow.tag=释扣牌"
+    },
+    {
+      "name": "正式轨+旁路轨同事务双写且 cert_id 同源、带指纹",
+      "ok": true,
+      "detail": "ledger=BL-20261202162031-05723656 cert_id=6 fp=aa6c0890fb6b1588"
+    },
+    {
+      "name": "同一箱正式证恰好一张（验收核心④）",
+      "ok": true,
+      "detail": "formal_certs=['RC-F12-20261202162031Z-732267']"
+    },
+    {
+      "name": "reconcile_shadows balanced=true 且无 mismatch",
+      "ok": true,
+      "detail": "{\"balanced\": true, \"mismatches\": [], \"ledger_rows\": 5}"
+    },
+    {
+      "name": "账册计数：放行双写=1、争用拦截=1、拒回>=3",
+      "ok": true,
+      "detail": "放行=1 冲突=1 拒回=3 总行=5"
+    },
+    {
+      "name": "唯一放行行挂胜者正式证 id",
+      "ok": true,
+      "detail": "rel cert_id=6 winner=6"
+    },
+    {
+      "name": "汴苗匣09 归入已清组且不在未清组",
+      "ok": true,
+      "detail": "uncleared=['BOX-霜桥3']"
+    },
+    {
+      "name": "已清组中该箱 can_release=true（未清组永不涂可放由后端拆分保证）",
+      "ok": true,
+      "detail": "entry={\"box_code\": \"汴苗匣09\", \"can_release\": true, \"releasable\": true, \"reasons\": [], \"flags\": {\"intake_ok\": true, \"logger_ok\": true, \"excursion_open\": false, \"hold_active\": false, \"hold_released\": true, \"formal_exists\": true, \"light\": \"绿\"}, \"light\": \"绿\", \"fingerprint\": \"efd7f329aca10e58\"}"
+    },
+    {
+      "name": "放行册 formal_set 含胜者证号",
+      "ok": true,
+      "detail": "formal_set=['RC-F12-20261202162031Z-732267', 'RC-FORM-01']"
+    },
+    {
+      "name": "旁路指纹集含汴苗匣09「释扣牌」",
+      "ok": true,
+      "detail": "cards=[('BL-20261202162031-002D388F', '释扣牌', 'efd7f329aca10e58'), ('BL-20261202162031-05723656', '释扣牌', 'aa6c0890fb6b1588'), ('BL-20261202162031-5AF0489C', '释扣牌', '003cf4d5bbd77cc5'), ('BL-20261202162031-8D55B3B1', '释扣牌', '003cf4d5bbd77cc5'), ('BL-20261202162030-A7A97157', '释扣牌', '003cf4d5bbd77cc5')]"
+    },
+    {
+      "name": "全流程后记录仪仍为 LOG-BM-09 / 有效（绑箱不改绑）",
+      "ok": true,
+      "detail": "logger=LOG-BM-09 status=有效"
+    }
+  ]
+}

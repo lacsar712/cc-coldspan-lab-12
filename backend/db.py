@@ -112,6 +112,40 @@ CREATE TABLE IF NOT EXISTS handoff_survey (
     updated_at TEXT NOT NULL
 );
 
+-- cs_f12：清超温键冷链快照表（清超温时同事务写入，键唯一）
+CREATE TABLE IF NOT EXISTS cold_chain_snapshot (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    box_code TEXT NOT NULL,
+    excursion_id INTEGER NOT NULL,
+    clear_key TEXT NOT NULL UNIQUE,
+    fingerprint TEXT NOT NULL,
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    actor TEXT NOT NULL,
+    cleared_at TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+-- cs_f12：中转旁路账册（带温放行的影子 / 正式双写两轨 / 争用拦截，均落此册）
+CREATE TABLE IF NOT EXISTS bypass_ledger (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ledger_no TEXT NOT NULL UNIQUE,
+    box_code TEXT NOT NULL,
+    cert_no TEXT,
+    track TEXT NOT NULL DEFAULT '正式双写',
+    result TEXT NOT NULL DEFAULT '放行',
+    tag TEXT NOT NULL DEFAULT '',
+    fingerprint TEXT NOT NULL DEFAULT '',
+    reason TEXT NOT NULL DEFAULT '',
+    cert_id INTEGER,
+    snapshot_key TEXT,
+    actor TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_cold_snapshot_box ON cold_chain_snapshot(box_code);
+CREATE INDEX IF NOT EXISTS idx_bypass_ledger_box ON bypass_ledger(box_code, id);
+
 CREATE TABLE IF NOT EXISTS audit_trail (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     entity TEXT NOT NULL,
@@ -132,6 +166,8 @@ BUSINESS_TABLES = (
     "release_cert",
     "route_seal",
     "handoff_survey",
+    "cold_chain_snapshot",
+    "bypass_ledger",
 )
 
 
@@ -205,9 +241,25 @@ def fetch_by_box(table: str, box_code: str, limit: int = 20) -> list[dict[str, A
 
 
 def health_snapshot() -> dict[str, Any]:
+    counts = {t: count_table(t) for t in BUSINESS_TABLES}
+    # 页面/旧用例按业务短名读计数：intake ↔ intake_lot 等（长表名仍是权威键）。
+    counts.update(
+        {
+            "lanes": counts["lane_zone"],
+            "intake": counts["intake_lot"],
+            "loggers": counts["logger_bind"],
+            "excursions": counts["excursion"],
+            "holds": counts["hold_box"],
+            "releases": counts["release_cert"],
+            "seals": counts["route_seal"],
+            "surveys": counts["handoff_survey"],
+            "snapshots": counts["cold_chain_snapshot"],
+            "ledger": counts["bypass_ledger"],
+        }
+    )
     return {
         "db_path": str(DB_PATH),
-        "counts": {t: count_table(t) for t in BUSINESS_TABLES},
+        "counts": counts,
         "audit": count_table("audit_trail"),
         "generated_at": now_iso(),
     }

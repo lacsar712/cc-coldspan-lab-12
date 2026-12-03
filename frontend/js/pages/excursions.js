@@ -9,4 +9,6 @@
       threshold_c: (v) => Number(v),
     },
   });
+  // cs_f12：清超温键落冷链快照表，回显 clear_key / 指纹
+  if (window.CSF12) CSF12.mountExcursions();
 })();

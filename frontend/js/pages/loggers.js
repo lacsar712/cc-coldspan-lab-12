@@ -8,4 +8,6 @@
 
     },
   });
+  // cs_f12：汴苗匣09 绑箱核对（LOG-BM-09 有效，不改绑）
+  if (window.CSF12) CSF12.mountLoggers();
 })();

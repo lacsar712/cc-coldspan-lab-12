@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from db import audit, connect, now_iso
+from services import excursion_svc
 
 
 def _row(r: Any) -> dict[str, Any]:
@@ -66,6 +67,108 @@ def update_status(item_id: int, status: str, actor: str) -> dict[str, Any]:
     if not item:
         raise ValueError("记录不存在")
     return item
+
+
+def latest_hold_for_box(box_code: str) -> dict[str, Any] | None:
+    """该箱最新一条扣留记录（释态读口的本服务半边）。"""
+    with connect() as conn:
+        r = conn.execute(
+            "SELECT * FROM hold_box WHERE box_code=? ORDER BY id DESC LIMIT 1",
+            (box_code,),
+        ).fetchone()
+    return _row(r) if r else None
+
+
+def release_hold(item_id: int, actor: str) -> dict[str, Any]:
+    """扣留岗解除扣留写口：状态置「已放」并写 released_at。
+
+    只负责扣留释态本身；是否安全绿由 release_view_for_box 联读超温旗决定，
+    本函数不替超温服务销旗。重复解除幂等返回当前行。
+    """
+    from services.policy import validate_status
+
+    old = get_item(item_id)
+    if not old:
+        raise ValueError("扣留记录不存在")
+    if str(old.get("status")) == "已放":
+        return old
+    validate_status("hold_box", "已放")
+    ts = now_iso()
+    with connect() as conn:
+        conn.execute(
+            "UPDATE hold_box SET status='已放', released_at=COALESCE(released_at, ?), updated_at=? WHERE id=?",
+            (ts, ts, item_id),
+        )
+        conn.commit()
+    audit(
+        "hold_box",
+        item_id,
+        "release",
+        "扣留解除：状态置已放并写 released_at；释态灯须联查 excursion 超温旗，禁止沿用旧绿",
+        actor,
+    )
+    item = get_item(item_id)
+    if not item:
+        raise ValueError("解除扣留后读取失败")
+    return item
+
+
+def release_for_box(box_code: str, actor: str) -> dict[str, Any]:
+    """按箱解除最新「扣留中」记录，并返回联查释态视图。"""
+    hold = latest_hold_for_box(box_code)
+    if not hold:
+        raise ValueError(f"扣留匣中无箱 {box_code} 的记录")
+    if str(hold.get("status")) == "扣留中":
+        hold = release_hold(int(hold["id"]), actor)
+    return {"hold": hold, "view": release_view_for_box(box_code)}
+
+
+def release_view_for_box(box_code: str) -> dict[str, Any]:
+    """释态灯联查读口（修假绿乙的落点）。
+
+    释态安全 = 扣留已放 且 excursion_svc 超温旗已清（且有冷链快照清键佐证）。
+    只要超温未关，即使 hold_box.status 已是「已放」，灯也必须为红。
+    """
+    hold = latest_hold_for_box(box_code)
+    opens = excursion_svc.open_for_box(box_code)
+    snapshots = excursion_svc.list_snapshots(box_code, limit=10)
+    excursion_open = bool(opens)
+
+    reasons: list[str] = []
+    if hold is None:
+        reasons.append(f"扣留匣无箱 {box_code} 记录，释态无据")
+    elif str(hold.get("status")) == "扣留中":
+        reasons.append("扣留仍在中，释态尚未解除")
+    if excursion_open:
+        peak = max(float(x.get("peak_c") or 0.0) for x in opens)
+        reasons.insert(
+            0,
+            f"扣留虽已解除，但超温旗仍在：{len(opens)} 条未关事件（峰值 {peak:.1f}℃），释态灯为红、不得安全绿",
+        )
+    if hold and str(hold.get("status")) == "已放" and not excursion_open:
+        keys = [s["clear_key"] for s in snapshots]
+        reasons.append(
+            "扣留已放且超温已清" + (f"（清超温键 {keys[0]}）" if keys else "（未见快照键）")
+        )
+
+    safe = bool(hold and str(hold.get("status")) == "已放" and not excursion_open)
+    return {
+        "box_code": box_code,
+        "joint": True,
+        "hold": hold,
+        "hold_id": hold["id"] if hold else None,
+        "hold_status": str(hold["status"]) if hold else None,
+        "released_at": hold["released_at"] if hold else None,
+        "excursion_open": excursion_open,
+        "open_excursions": opens,
+        "clear_keys": [s["clear_key"] for s in snapshots],
+        "clear_snapshots": snapshots,
+        "light": "绿" if safe else "红",
+        "safe": safe,
+        "lamp_class": "lamp-green" if safe else "lamp-red",
+        "reason": "；".join(reasons),
+        "note": "释态灯由 hold_svc 联读 excursion_svc 超温旗与冷链快照键得出，禁止只看 hold_box.status 涂绿",
+    }
 
 
 def search_keyword(kw: str) -> list[dict[str, Any]]:
